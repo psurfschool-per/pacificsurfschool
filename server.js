@@ -9,8 +9,23 @@ import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+/* Carga .env local sin dependencias (en Railway las variables vienen del
+   entorno y tienen prioridad: nunca se pisan valores ya definidos). */
+const ENV_PATH = join(__dirname, '.env');
+if (existsSync(ENV_PATH)) {
+  for (const line of readFileSync(ENV_PATH, 'utf-8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+    if (m && !line.trim().startsWith('#') && process.env[m[1]] === undefined) {
+      process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+    }
+  }
+}
+
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+/* Detrás del proxy de Railway (o similar): req.ip real para rate limiting */
+app.set('trust proxy', 1);
 
 app.use(compression());
 app.use(express.json());
@@ -71,8 +86,51 @@ function saveDB(db) {
   }
 }
 
+/* Sin clave por defecto: si falta ADMIN_PASSWORD, el login responde 503
+   en vez de aceptar una clave débil conocida. */
 function getAdminPassword() {
-  return process.env.ADMIN_PASSWORD || 'admin123';
+  return process.env.ADMIN_PASSWORD || null;
+}
+
+/* Sesiones admin: { rol: 'admin', exp: timestamp }. Duración 7 días. */
+const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+/* Elimina sesiones expiradas o con formato legacy (string) */
+function purgeExpiredSessions(db) {
+  const now = Date.now();
+  let changed = false;
+  for (const [tok, sess] of Object.entries(db.sessions)) {
+    if (!sess || typeof sess !== 'object' || typeof sess.exp !== 'number' || sess.exp <= now) {
+      delete db.sessions[tok];
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+/* Rate limiting en memoria (sin dependencias externas).
+   Uso: app.post('/ruta', rateLimit({ windowMs, max }), handler) */
+function rateLimit({ windowMs, max }) {
+  const hits = new Map(); // ip -> { count, resetAt }
+  return (req, res, next) => {
+    const now = Date.now();
+    const key = req.ip || 'unknown';
+    const entry = hits.get(key);
+    if (!entry || now >= entry.resetAt) {
+      hits.set(key, { count: 1, resetAt: now + windowMs });
+      // limpieza ocasional de IPs antiguas para no crecer sin límite
+      if (hits.size > 1000) {
+        for (const [k, v] of hits) if (now >= v.resetAt) hits.delete(k);
+      }
+      return next();
+    }
+    entry.count++;
+    if (entry.count > max) {
+      const mins = Math.ceil((entry.resetAt - now) / 60000);
+      return res.status(429).json({ error: `Demasiados intentos. Reintenta en ${mins} min.` });
+    }
+    next();
+  };
 }
 
 function safeEqual(a, b) {
@@ -92,28 +150,25 @@ function getToken(req) {
   return null;
 }
 
-/* Acepta token admin simple (sessions[token] === 'admin')
-   o legacy (sessions[token] === userId de un admin). */
+/* Acepta únicamente sesiones con formato { rol: 'admin', exp } vigente.
+   Las sesiones legacy (string) se invalidan y fuerzan re-login. */
 function requireAdmin(req, res, next) {
   const db = loadDB();
   const token = getToken(req);
-  if (!token || !db.sessions[token]) {
+  const sess = token ? db.sessions[token] : null;
+  const valid =
+    sess && typeof sess === 'object' && sess.rol === 'admin' &&
+    typeof sess.exp === 'number' && sess.exp > Date.now();
+  if (!valid) {
+    if (token && sess) {
+      delete db.sessions[token];
+      saveDB(db);
+    }
     return res.status(401).json({ error: 'No autenticado. Inicia sesión.' });
   }
-  const sess = db.sessions[token];
-  if (sess === 'admin' || sess?.rol === 'admin') {
-    req.db = db;
-    req.adminToken = token;
-    return next();
-  }
-  // Legacy: token -> userId
-  const user = typeof sess === 'string' ? db.users.find((u) => u.id === sess) : null;
-  if (user && user.rol === 'admin' && user.activo !== false) {
-    req.db = db;
-    req.adminToken = token;
-    return next();
-  }
-  return res.status(403).json({ error: 'Solo administrador.' });
+  req.db = db;
+  req.adminToken = token;
+  return next();
 }
 
 function isValidDate(str) {
@@ -298,7 +353,7 @@ function legacyWebItems(db) {
    Se guarda en `agenda` con origen 'web' y estado 'programada',
    así aparece al instante en el calendario del admin. */
 const RESERVA_TIPOS = ['grupal', 'individual', 'videoanalisis'];
-app.post('/api/reservas', (req, res) => {
+app.post('/api/reservas', rateLimit({ windowMs: 60 * 60 * 1000, max: 20 }), (req, res) => {
   const b = req.body || {};
   const tipo = String(b.tipo || '').trim();
   const fecha = String(b.fecha || '').trim(); // YYYY-MM-DD
@@ -360,14 +415,19 @@ app.post('/api/reservas', (req, res) => {
 });
 
 /* ================= ADMIN — AUTH (clave simple compartida) ================= */
-app.post('/api/admin/login', (req, res) => {
+app.post('/api/admin/login', rateLimit({ windowMs: 15 * 60 * 1000, max: 10 }), (req, res) => {
+  const adminPassword = getAdminPassword();
+  if (!adminPassword) {
+    return res.status(503).json({ error: 'Servidor sin ADMIN_PASSWORD configurada (revisa .env).' });
+  }
   const { password } = req.body || {};
-  if (!password || !safeEqual(String(password), getAdminPassword())) {
+  if (!password || !safeEqual(String(password), adminPassword)) {
     return res.status(401).json({ error: 'Clave incorrecta.' });
   }
   const db = loadDB();
+  purgeExpiredSessions(db); // limpia expiradas y legacy de una vez
   const token = randomBytes(32).toString('hex');
-  db.sessions[token] = 'admin';
+  db.sessions[token] = { rol: 'admin', exp: Date.now() + SESSION_TTL_MS };
   saveDB(db);
   res.json({ success: true, token });
 });

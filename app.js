@@ -2,33 +2,8 @@ import { t, getLang, getLocale, onLangChange } from './i18n.js';
 
 window.scrollTo(0, 0);
 
-/* ===== WHATSAPP FLOAT (JS — inline styles for mobile reliability) ===== */
-(function() {
-  var wa = document.createElement('a');
-  wa.href = 'https://wa.me/message/Z3HDXG2KB5VZL1';
-  wa.target = '_blank';
-  wa.setAttribute('aria-label', t('wa.float'));
-  wa.setAttribute('role', 'button');
-  wa.style.cssText = 'position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));right:24px;z-index:99999;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 20px rgba(37,211,102,0.5);text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;will-change:transform;transform:translateZ(0);-webkit-transform:translateZ(0);';
-  wa.innerHTML = '<i class="fab fa-whatsapp"></i>';
-  wa.addEventListener('mouseenter', function(){ this.style.transform='scale(1.1)'; this.style.boxShadow='0 8px 30px rgba(37,211,102,0.6)'; });
-  wa.addEventListener('mouseleave', function(){ this.style.transform='translateZ(0)'; this.style.boxShadow='0 4px 20px rgba(37,211,102,0.5)'; });
-  document.body.appendChild(wa);
-  if (window.innerWidth <= 480) {
-    wa.style.width = '52px';
-    wa.style.height = '52px';
-    wa.style.fontSize = '1.4rem';
-    wa.style.bottom = 'calc(16px + env(safe-area-inset-bottom,0px))';
-    wa.style.right = '16px';
-  }
-  if (window.innerWidth <= 360) {
-    wa.style.width = '48px';
-    wa.style.height = '48px';
-    wa.style.fontSize = '1.3rem';
-    wa.style.bottom = 'calc(14px + env(safe-area-inset-bottom,0px))';
-    wa.style.right = '14px';
-  }
-})();
+/* El botón flotante de WhatsApp vive en index.html (.wa-float) con estilos
+   en styles.css — ya no se inyecta desde JS. */
 
 /* ===== EMAILJS ===== */
 if (typeof emailjs !== 'undefined' && emailjs.init) {
@@ -46,17 +21,8 @@ if (typeof emailjs !== 'undefined' && emailjs.init) {
   });
 }
 
-/* ===== IMAGE SYNC — corrige .jpg → .jpeg automáticamente ===== */
-document.querySelectorAll('img[src^="img/"]').forEach(img => {
-  img.addEventListener('error', function() {
-    const src = this.getAttribute('src');
-    if (src.endsWith('.jpg')) {
-      this.src = src.replace('.jpg', '.jpeg');
-    } else if (src.endsWith('.png')) {
-      this.src = src.replace('.png', '.jpeg');
-    }
-  });
-});
+/* Las rutas de imágenes del HTML son correctas (verificadas por el build de
+   Vite): ya no hace falta el interceptor runtime .jpg → .jpeg. */
 
 const navbar = document.getElementById('navbar');
 
@@ -103,7 +69,6 @@ function closeMobileMenu() {
   if (navBackdrop) navBackdrop.classList.remove('open');
   document.body.style.overflow = '';
 }
-window.closeMobileMenu = closeMobileMenu;
 
 if (hamburger && navInner) {
   hamburger.addEventListener('click', () => {
@@ -189,6 +154,11 @@ const overlay = document.getElementById('modalOverlay');
 const modal = overlay.querySelector('.modal');
 let currentStep = 1;
 
+/* Estado de la reserva (ámbito de módulo — antes contaminaba window) */
+let horarioSeleccionado = null;
+let horarioDiaIdx = null;
+let reservaData = null;
+
 const precios = { individual: 150, grupal: 110, videoanalisis: 180, paquete: 400, paquete8: 720, paquete12: 1020 };
 // Nombres en español: se usan para el mensaje de WhatsApp y el email (los recibe la escuela, que opera en español)
 const nombres = { individual: 'Clase Privada', grupal: 'Clase Grupal', videoanalisis: 'Plan Surf + Video Análisis', paquete: 'Pack x4 Clases', paquete8: 'Pack x8 Clases', paquete12: 'Pack x12 Clases' };
@@ -236,9 +206,9 @@ function resetModal() {
   if (horariosWrap) horariosWrap.style.display = 'none';
   const personasField = document.getElementById('personas-field');
   if (personasField) personasField.style.display = 'none';
-  window._horarioSeleccionado = null;
+  horarioSeleccionado = null;
   clearErrors();
-  window._reservaData = null;
+  reservaData = null;
 }
 
 overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
@@ -272,11 +242,6 @@ function goToStep(n) {
   });
   currentStep = n;
   modal.scrollTop = 0;
-
-  if (n === 4 && window._updateMpButton) {
-    const tipo = document.querySelector('input[name="tipoClase"]:checked')?.value || 'individual';
-    window._updateMpButton(tipo);
-  }
 }
 
 function clearErrors() {
@@ -308,7 +273,7 @@ function nextStep(n) {
   if (n === 3) {
     const fecha = document.getElementById('res-fecha');
     if (!fecha.value) { showError(fecha, t('modal.errFecha')); return; }
-    if (!window._horarioSeleccionado) {
+    if (!horarioSeleccionado) {
       const grid = document.getElementById('horarios-grid');
       if (grid) { grid.classList.add('shake'); setTimeout(() => grid.classList.remove('shake'), 500); }
       return;
@@ -363,7 +328,7 @@ if (fechaInput) {
     const dayOfWeek = date.getDay();
     const esDomingo = dayOfWeek === 0;
     const horarios = esDomingo ? horariosDomingo : horariosLunesASabado;
-    window._horarioDiaIdx = dayOfWeek;
+    horarioDiaIdx = dayOfWeek;
     const nombreDia = t('dias.' + dayOfWeek);
 
     const horariosWrap = document.getElementById('horarios-wrap');
@@ -378,13 +343,13 @@ if (fechaInput) {
     ).join('');
 
     horariosWrap.style.display = 'block';
-    window._horarioSeleccionado = null;
+    horarioSeleccionado = null;
 
     horariosGrid.querySelectorAll('.horario-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         horariosGrid.querySelectorAll('.horario-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
-        window._horarioSeleccionado = btn.dataset.hora;
+        horarioSeleccionado = btn.dataset.hora;
       });
     });
   });
@@ -403,7 +368,7 @@ overlay.querySelectorAll('.clase-opt input').forEach(radio => {
 function buildResumen() {
   const tipo = document.querySelector('input[name="tipoClase"]:checked')?.value;
   const fecha = document.getElementById('res-fecha').value;
-  const horario = window._horarioSeleccionado;
+  const horario = horarioSeleccionado;
   const nombre = document.getElementById('res-nombre').value.trim();
   const wsp = document.getElementById('res-wsp').value.trim();
   const email = document.getElementById('res-email').value.trim();
@@ -448,7 +413,7 @@ function buildResumen() {
     <p class="resumen-total"><span>${t('modal.rTotal')}:</span> <strong>S/ ${total}</strong></p>
   `;
 
-  window._reservaData = {
+  reservaData = {
     tipo, fecha: fechaFmt, fechaEs, fechaISO: fecha, horario, nombre, wsp, email, peso, altura,
     experiencia: experienciaFmt, nivel: nivelFmt, personas, pago: pagoFmt,
     precioUnit, total
@@ -490,7 +455,7 @@ function sendConfirmationEmail(data) {
 /* ===== GUARDAR RESERVA WEB → AGENDA ADMIN (no bloquea WhatsApp) ===== */
 function guardarReservaWeb() {
   try {
-    const d = window._reservaData;
+    const d = reservaData;
     if (!d) return;
     const fechaISO = document.getElementById('res-fecha')?.value || '';
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaISO)) return;
@@ -518,7 +483,7 @@ function guardarReservaWeb() {
 
 /* ===== CONFIRMAR RESERVA → WHATSAPP ===== */
 function confirmarReserva() {
-  const d = window._reservaData;
+  const d = reservaData;
   if (!d) return;
 
   const finalPrice = d.total;
@@ -559,7 +524,7 @@ function confirmarReserva() {
 
 /* ===== AGREGAR A GOOGLE CALENDAR ===== */
 function addToCalendar() {
-  const d = window._reservaData;
+  const d = reservaData;
   if (!d) return;
 
   // Usa la fecha ISO directamente (evita parsear la fecha formateada en cualquier idioma)
@@ -589,11 +554,33 @@ function addToCalendar() {
   window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, '_blank');
 }
 
-window.openModal = openModal;
-window.closeModal = closeModal;
-window.nextStep = nextStep;
-window.confirmarReserva = confirmarReserva;
-window.addToCalendar = addToCalendar;
+/* ===== BINDINGS — declarativos vía [data-action] (sin onclick inline ni window) ===== */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  switch (el.dataset.action) {
+    case 'open-modal':
+      e.preventDefault(); // los enlaces del footer usan href="#"
+      closeMobileMenu();  // si se abre desde el menú móvil, lo cierra
+      openModal(el.dataset.tipo);
+      break;
+    case 'close-modal':
+      closeModal();
+      break;
+    case 'next-step':
+      nextStep(parseInt(el.dataset.step, 10));
+      break;
+    case 'add-calendar':
+      addToCalendar();
+      break;
+    case 'confirm-reserva':
+      confirmarReserva();
+      break;
+    case 'retry-forecast':
+      loadBeachData();
+      break;
+  }
+});
 
 /* ===== SURF FORECAST — 4 DAY CARDS — MANUAL DATA ===== */
 
@@ -840,7 +827,7 @@ function initCarousel() {
   function stopTimer(){ clearInterval(carouselTimer); }
   function pause(){ galleryPaused=true; stopTimer(); }
   function resume(){ galleryPaused=false; resetTimer(); }
-  window.moveCarousel = function(dir){ goToReal(carouselIndex+dir); };
+  const moveCarousel = (dir) => goToReal(carouselIndex + dir);
   // autoplay visibility
   const observer = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting) resetTimer(); else stopTimer(); });
@@ -850,7 +837,7 @@ function initCarousel() {
   section.addEventListener('touchstart', e=>{ touchStartX=e.touches[0].clientX; pause(); },{passive:true});
   section.addEventListener('touchend', e=>{
     const diff=touchStartX - e.changedTouches[0].clientX;
-    if(Math.abs(diff)>48) window.moveCarousel(diff>0?1:-1);
+    if(Math.abs(diff)>48) moveCarousel(diff>0?1:-1);
     setTimeout(resume, 3500);
   },{passive:true});
   section.addEventListener('mouseenter', pause);
@@ -899,13 +886,13 @@ function initCarousel() {
     }
   });
   // bind nav
-  document.getElementById('galleryPrevBtn')?.addEventListener('click', ()=> window.moveCarousel(-1));
-  document.getElementById('galleryNextBtn')?.addEventListener('click', ()=> window.moveCarousel(1));
+  document.getElementById('galleryPrevBtn')?.addEventListener('click', ()=> moveCarousel(-1));
+  document.getElementById('galleryNextBtn')?.addEventListener('click', ()=> moveCarousel(1));
   // keyboard on section
   section.setAttribute('tabindex','0');
   section.addEventListener('keydown', (e)=>{
-    if(e.key==='ArrowLeft'){ e.preventDefault(); window.moveCarousel(-1); }
-    if(e.key==='ArrowRight'){ e.preventDefault(); window.moveCarousel(1); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); moveCarousel(-1); }
+    if(e.key==='ArrowRight'){ e.preventDefault(); moveCarousel(1); }
   });
   syncUI();
 }
@@ -982,7 +969,6 @@ function claseGoToReal(n, fromAuto=false){
     claseSyncUI();
     setTimeout(()=>{ claseIsAnimating=false; }, 470);
     if (!fromAuto) resetClasesTimer();
-    window._claseIdx = claseIdx;
     return;
   }
   // secuencia infinita con clones
@@ -1008,7 +994,6 @@ function claseGoToReal(n, fromAuto=false){
     claseSyncUI();
     setTimeout(()=>{ claseIsAnimating=false; }, 510);
   }
-  window._claseIdx = claseIdx;
   if (!fromAuto) resetClasesTimer();
 }
 function claseCarouselPrev(){ claseGoToReal(claseIdx - 1); }
@@ -1069,7 +1054,6 @@ function startClasesContinuous(){
     const newIdx = Math.floor(prog) % pages;
     if (newIdx !== claseIdx){
       claseIdx = newIdx;
-      window._claseIdx = claseIdx;
       claseSyncUI();
     }
     // aplica transform continuo: pos base + offset fraccional
@@ -1112,7 +1096,6 @@ function initClasesCarousel() {
   claseClonesCount = visible; // mantiene el invariante con el handler de resize
   claseIdx = 0;
   clasePos = 0;
-  window._claseIdx = 0;
   const pages = claseGetPages();
 
   // crea clones (solo en modo carrusel)
@@ -1319,11 +1302,6 @@ function initScrollAnimations() {
 }
 document.addEventListener('DOMContentLoaded', initScrollAnimations);
 
-/* ===== EXPOSE TO WINDOW ===== */
-window.loadBeachData = loadBeachData;
-window.claseCarouselPrev = claseCarouselPrev;
-window.claseCarouselNext = claseCarouselNext;
-
 /* ===== CAMBIO DE IDIOMA EN VIVO ===== */
 onLangChange(() => {
   // Tarjetas del pronóstico (días, meses, métricas)
@@ -1337,15 +1315,15 @@ onLangChange(() => {
 
   // Etiqueta de horarios si el paso 2 del modal está abierto
   const wrap = document.getElementById('horarios-wrap');
-  if (wrap && wrap.style.display !== 'none' && window._horarioDiaIdx != null) {
+  if (wrap && wrap.style.display !== 'none' && horarioDiaIdx != null) {
     const label = document.getElementById('horarios-label');
-    const nombreDia = t('dias.' + window._horarioDiaIdx);
+    const nombreDia = t('dias.' + horarioDiaIdx);
     if (label) label.textContent = t('modal.horarios', { dia: nombreDia.charAt(0).toUpperCase() + nombreDia.slice(1) });
   }
 
   // Resumen si el paso 4 está abierto (reconstruye con el nuevo idioma)
   const paso4 = document.getElementById('paso4');
-  if (paso4 && !paso4.classList.contains('hidden') && window._reservaData) buildResumen();
+  if (paso4 && !paso4.classList.contains('hidden') && reservaData) buildResumen();
 
   // Botón de WhatsApp si el modal está abierto
   const btn = document.getElementById('btnWhatsapp');

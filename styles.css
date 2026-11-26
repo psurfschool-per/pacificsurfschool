@@ -46,8 +46,8 @@ button{cursor:pointer;font-family:inherit}
 
 /* ===== WHATSAPP FLOAT ===== */
 .whatsapp-float {
-  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
-  background: #25d366; color: var(--white);
+  position: fixed; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); right: 24px; z-index: 9999;
+  background: #25d366; color: var(--white); text-decoration: none;
   width: 58px; height: 58px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.6rem; box-shadow: 0 4px 20px rgba(37,211,102,0.5);
@@ -744,7 +744,24 @@ button{cursor:pointer;font-family:inherit}
   }
   .clases-carousel.is-static .clase-card.fade-up { transform: none !important; opacity: 1 !important; }
   .clases-carousel.is-static .clase-img { height: 170px; }
-  .clases-carousel.is-static .clase-body { padding: 20px; }
+  .clases-carousel.is-static .clase-body { padding: 16px; }
+  /* Fix de especificidad contra las reglas base .clases-carousel.is-static
+     (0-3-0): en móvil ganan estos valores; sin ellos el footer medía menos
+     que su contenido y el botón "Reservar" se salía, recortado por el
+     overflow:hidden de la card. */
+  .clases-carousel.is-static .clase-footer { gap: 10px; }
+  .clases-carousel.is-static .clase-precio .precio { font-size: 1.2rem; }
+  .clases-carousel.is-static .btn-reservar-card {
+    padding: 10px 16px; font-size: 0.85rem;
+    white-space: nowrap; flex-shrink: 0;
+  }
+}
+@media (max-width: 360px) {
+  .clases-carousel.is-static .clase-body { padding: 14px; }
+  .clases-carousel.is-static .clase-precio .precio { font-size: 1.05rem; }
+  .clases-carousel.is-static .btn-reservar-card {
+    padding: 10px 14px; font-size: 0.82rem; min-height: 44px;
+  }
 }
 
 /* ===== MEMBRESÃA PACIFIC ===== */
@@ -868,20 +885,33 @@ button{cursor:pointer;font-family:inherit}
 .team-body p { color: var(--gray); font-size: 0.9rem; line-height: 1.65; }
 @media (max-width: 600px) {
   .equipo { padding: 64px 20px; }
+  /* Carrusel horizontal con snap. Única definición móvil: el grid del
+     ESTILO D está acotado a min-width:601px más abajo, así no se pisa. */
   .equipo-grid {
-    display: flex; gap: 16px; width: max-content;
-    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    max-width: none;
+    margin: 38px 0 0;
+    padding: 0 0 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
-    padding-bottom: 8px; padding-left: 4px;
-    max-width: none; margin-left: 0; margin-right: 0;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
   .equipo-grid::-webkit-scrollbar { display: none; }
   .team-card {
-    flex: 0 0 260px; min-width: 260px; max-width: 260px;
+    flex: 0 0 260px;
+    min-width: 260px;
+    max-width: 260px;
     scroll-snap-align: start;
     transform: none !important;
     opacity: 1 !important;
   }
+  /* margen final para que la sombra de la última tarjeta no se corte */
+  .team-card:last-child { margin-right: 16px; }
   .team-card.fade-up { transform: none !important; opacity: 1 !important; }
 }
 
@@ -1411,58 +1441,6 @@ button{cursor:pointer;font-family:inherit}
   line-height: 1.6;
   text-align: center;
 }
-.camden-cta {
-  position: relative;
-  height: 280px;
-  margin: 0 24px 40px;
-  border-radius: 20px;
-  overflow: hidden;
-}
-.camden-cta-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.camden-cta-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.3) 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 40px;
-}
-.camden-cta-overlay h3 {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--white);
-  margin-bottom: 10px;
-  max-width: 350px;
-}
-.camden-cta-overlay p {
-  font-size: 0.9rem;
-  color: rgba(255,255,255,0.7);
-  margin-bottom: 20px;
-  max-width: 350px;
-}
-.camden-btn-white {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #0a0a0a;
-  background: var(--white);
-  text-decoration: none;
-  padding: 12px 24px;
-  border-radius: 30px;
-  transition: all 0.3s;
-  width: fit-content;
-}
-.camden-btn-white:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255,255,255,0.2);
-}
 .camden-footer {
   display: flex;
   justify-content: space-between;
@@ -1947,11 +1925,6 @@ button{cursor:pointer;font-family:inherit}
   .camden-feature-icon { width: 40px; height: 40px; font-size: 0.85rem; }
   .camden-feature h4 { font-size: 0.75rem; }
   .camden-feature p { font-size: 0.65rem; }
-  .camden-cta { min-height: 200px; height: auto; margin: 0 16px 24px; }
-  .camden-cta-overlay { padding: 20px; }
-  .camden-cta-overlay h3 { font-size: 1.1rem; max-width: 100%; }
-  .camden-cta-overlay p { font-size: 0.75rem; max-width: 100%; }
-  .camden-btn-white { font-size: 0.8rem; padding: 12px 20px; min-height: 44px; }
   .camden-footer { padding: 18px 16px; flex-direction: column; gap: 14px; align-items: center; }
   .camden-footer a { font-size: 0.75rem; }
 
@@ -2037,7 +2010,6 @@ button{cursor:pointer;font-family:inherit}
 /* ===== MICRO-ANIMATIONS ===== */
 
 /* Keyframes */
-@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-4px); } 40%,80% { transform: translateX(4px); } }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -2053,10 +2025,6 @@ button{cursor:pointer;font-family:inherit}
 @keyframes spin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
 @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
 @keyframes countUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-
-/* WhatsApp float pulse */
-.whatsapp-float { animation: pulse 2s ease-in-out infinite; }
-.whatsapp-float:hover { animation: none; transform: scale(1.15); }
 
 /* Button press effect */
 .btn-primary-clean:active,
@@ -2343,11 +2311,6 @@ button{cursor:pointer;font-family:inherit}
   .camden-feature-icon { width: 36px; height: 36px; font-size: 0.75rem; }
   .camden-feature h4 { font-size: 0.7rem; }
   .camden-feature p { font-size: 0.65rem; }
-  .camden-cta { min-height: 150px; margin: 0 12px 18px; }
-  .camden-cta-overlay { padding: 16px; }
-  .camden-cta-overlay h3 { font-size: 0.9rem; }
-  .camden-cta-overlay p { font-size: 0.7rem; }
-  .camden-btn-white { font-size: 0.7rem; padding: 10px 16px; min-height: 44px; }
   .camden-footer { padding: 16px 12px; }
   .camden-footer a { font-size: 0.7rem; }
 
@@ -2458,7 +2421,6 @@ button{cursor:pointer;font-family:inherit}
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .whatsapp-float { animation: none; }
   .clase-card:hover, .gal-item:hover, .stat-item:hover { transform: none; }
 }
 
@@ -2493,7 +2455,7 @@ body {
 
 /* --- Botones generales --- */
 .btn-primary-clean, .btn-reservar-nav, .btn-reservar-card, .btn-secondary-clean,
-.btn-ig, .camden-btn, .camden-btn-white, .btn-whatsapp, .btn-calendar,
+.btn-ig, .camden-btn, .btn-whatsapp, .btn-calendar,
 .btn-next, .btn-back, .btn-retry, .mem-cta, .lang-btn {
   border: 3px solid var(--dark);
   border-radius: 99px;
@@ -2503,7 +2465,7 @@ body {
   padding: 12px 24px;
 }
 .btn-primary-clean:hover, .btn-reservar-nav:hover, .btn-reservar-card:hover,
-.btn-secondary-clean:hover, .btn-ig:hover, .camden-btn:hover, .camden-btn-white:hover,
+.btn-secondary-clean:hover, .btn-ig:hover, .camden-btn:hover,
 .btn-whatsapp:hover, .btn-calendar:hover, .btn-next:hover, .btn-back:hover,
 .btn-retry:hover, .mem-cta:hover, .lang-btn:hover {
   transform: translate(-2px, -2px);
@@ -2762,7 +2724,14 @@ body {
 .reason p { font-size: 0.78rem; color: var(--gray); line-height: 1.5; margin: 0; }
 
 /* --- EQUIPO --- */
-.equipo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; max-width: 1150px; margin: 38px auto 0; padding: 0 24px; }
+/* Grid acotado a desktop: por debajo de 601px manda el carrusel del
+   bloque @media (max-width: 600px) de la sección .equipo (más arriba). */
+@media (min-width: 601px) {
+  .equipo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; max-width: 1150px; margin: 38px auto 0; padding: 0 24px; }
+}
+@media (min-width: 601px) and (max-width: 640px) {
+  .equipo-grid { padding: 0 16px; }
+}
 .team-card {
   background: var(--white);
   border: 3px solid var(--dark);
@@ -2969,7 +2938,7 @@ body {
   .section-head { padding: 0 18px; }
   .section-head h2 { font-size: 1.7rem; }
   .section-head p { font-size: 0.92rem; }
-  .clases-track, .equipo-grid, .reviews-grid, .ubicacion-faq-inner, .nosotros-inner { padding: 0 16px; }
+  .clases-track, .reviews-grid, .ubicacion-faq-inner, .nosotros-inner { padding: 0 16px; }
   .clases-track { gap: 20px; margin-top: 30px; }
   .clase-card { border-radius: 22px; }
   .clase-img { height: 170px; }
@@ -3038,44 +3007,6 @@ body {
 .btn-o { background: var(--ocean); color: #fff; }
 
 /* ============================================================
-   EQUIPO — CARRUSEL MÓVIL REAL (fix scroll + encuadre)
-   El bloque @media (max-width: 600px) de arriba se pisaba con
-   la reescritura ESTILO D: .equipo-grid volvía a quedar como
-   grid con width:max-content, midiendo 864px dentro de un
-   móvil de 375px, y body{overflow-x:hidden} lo recortaba sin
-   permitir scroll. Este bloque va al final para ganar en orden
-   de cascada y restaura el carrusel horizontal con snap.
-   ============================================================ */
-@media (max-width: 600px) {
-  .equipo-grid {
-    display: flex;
-    gap: 16px;
-    width: 100%;
-    max-width: none;
-    margin: 38px 0 0;
-    padding: 0 0 16px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-  .equipo-grid::-webkit-scrollbar { display: none; }
-  .team-card {
-    flex: 0 0 260px;
-    min-width: 260px;
-    max-width: 260px;
-    scroll-snap-align: start;
-    transform: none !important;
-    opacity: 1 !important;
-  }
-  /* margen final para que la sombra de la última tarjeta no se corte */
-  .team-card:last-child { margin-right: 16px; }
-  .team-card.fade-up { transform: none !important; opacity: 1 !important; }
-}
-
-/* ============================================================
    CAMDEN — SECCIÓN MÁS COMPACTA (override final)
    Reduce espacios y tipografía de la sección en tablet/desktop
    para que quede más proporcionada (antes medía ~1433px de
@@ -3100,36 +3031,6 @@ body {
   .camden-feature h4 { font-size: 0.82rem; margin-bottom: 6px; }
   .camden-feature p { font-size: 0.75rem; }
 
-  .camden-cta { height: 190px; margin: 0 24px 26px; }
   .camden-footer { padding: 18px 40px 22px; }
   .camden-social a { width: 32px; height: 32px; }
-}
-
-/* ============================================================
-   CLASES - BOTON "RESERVAR" RESPONSIVE (fix especificidad)
-   Las reglas moviles originales (.clase-body padding, .clase-footer
-   gap, .clase-precio .precio font, .btn-reservar-card padding/font)
-   estaban MUERTAS: .clases-carousel.is-static —que añade el JS de
-   forma permanente— tiene mayor especificidad (0,3,0 / 0,4,0) y las
-   pisaba. La card queda fija en 280px, asi que el footer medía 234px
-   con 281px de contenido (precio 146 + gap 12 + boton 123) y el
-   boton se salia 47px, recortado por el overflow:hidden de la card.
-   Aquí se repiten con la misma especificidad y más orden para que
-   ganen en móvil, respetando los valores originales.
-   ============================================================ */
-@media (max-width: 640px) {
-  .clases-carousel.is-static .clase-body { padding: 16px; }
-  .clases-carousel.is-static .clase-footer { gap: 10px; }
-  .clases-carousel.is-static .clase-precio .precio { font-size: 1.2rem; }
-  .clases-carousel.is-static .btn-reservar-card {
-    padding: 10px 16px; font-size: 0.85rem;
-    white-space: nowrap; flex-shrink: 0;
-  }
-}
-@media (max-width: 360px) {
-  .clases-carousel.is-static .clase-body { padding: 14px; }
-  .clases-carousel.is-static .clase-precio .precio { font-size: 1.05rem; }
-  .clases-carousel.is-static .btn-reservar-card {
-    padding: 10px 14px; font-size: 0.82rem; min-height: 44px;
-  }
 }

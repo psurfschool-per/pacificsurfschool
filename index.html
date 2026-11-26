@@ -33,41 +33,6 @@
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
   <link rel="stylesheet" href="styles.css" />
-  <script>
-    // Fallback stub compatible con carrusel moderno (scroll-snap) — sobreescrito por app.js
-    (function(){
-      function fallbackClase(dir){
-        try{
-          var track=document.getElementById('clasesTrack')||document.querySelector('.clases-track');
-          if(!track) return;
-          var cards=track.querySelectorAll('.clase-card'); var total=cards.length;
-          var w=window.innerWidth; var visible=w>=1024?3:1;
-          var maxIdx=Math.max(0, total-visible);
-          var gap=parseFloat(getComputedStyle(track).gap||20); if(isNaN(gap)) gap=20;
-          var cardW=(cards[0]?.offsetWidth||300)+gap;
-          window._claseIdx=typeof window._claseIdx==='number'?window._claseIdx:0;
-          window._claseIdx+=dir; if(window._claseIdx<0) window._claseIdx=maxIdx; if(window._claseIdx>maxIdx) window._claseIdx=0;
-          track.scrollTo({left: window._claseIdx*cardW, behavior:'smooth'});
-        }catch(e){}
-      }
-      window.claseCarouselPrev = window.claseCarouselPrev || function(){ fallbackClase(-1); };
-      window.claseCarouselNext = window.claseCarouselNext || function(){ fallbackClase(1); };
-      window.moveCarousel = window.moveCarousel || function(){};
-      window.openModal = window.openModal || function(){};
-      window.closeModal = window.closeModal || function(){};
-      window.nextStep = window.nextStep || function(){};
-      window.closeMobileMenu = window.closeMobileMenu || function(){};
-      function bindEarly(){
-        var p=document.getElementById('clasePrevBtn'); var n=document.getElementById('claseNextBtn');
-        if(p) p.addEventListener('click', function(){ window.claseCarouselPrev(); });
-        if(n) n.addEventListener('click', function(){ window.claseCarouselNext(); });
-        var gp=document.getElementById('galleryPrevBtn'); var gn=document.getElementById('galleryNextBtn');
-        if(gp) gp.addEventListener('click', function(){ window.moveCarousel(-1); });
-        if(gn) gn.addEventListener('click', function(){ window.moveCarousel(1); });
-      }
-      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bindEarly); else bindEarly();
-    })();
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -186,7 +151,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="#oleaje" data-i18n="nav.oleaje">Oleaje</a></li>
       <li><a href="#ubicacion" data-i18n="nav.ubicacion">Ubicación</a></li>
       <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
-      <li class="nav-cta-item"><button class="btn-reservar-nav btn-reservar-nav--mobile" onclick="closeMobileMenu(); openModal()"><span data-i18n="nav.reservar">Reservar Clase</span></button></li>
+      <li class="nav-cta-item"><button class="btn-reservar-nav btn-reservar-nav--mobile" data-action="open-modal"><span data-i18n="nav.reservar">Reservar Clase</span></button></li>
     </ul>
     <div class="lang-switcher" id="langSwitcher">
       <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma" data-i18n-aria="lang.label">
@@ -198,7 +163,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li data-lang="de" role="option"><span class="lang-flag">🇩🇪</span> <span data-i18n="lang.de">Deutsch</span></li>
       </ul>
     </div>
-    <button class="btn-reservar-nav btn-reservar-nav--desktop" onclick="openModal()"><span data-i18n="nav.reservar">Reservar Clase</span></button>
+    <button class="btn-reservar-nav btn-reservar-nav--desktop" data-action="open-modal"><span data-i18n="nav.reservar">Reservar Clase</span></button>
     <button class="hamburger" id="hamburger" aria-label="Menú" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="nav.menu">
       <span></span><span></span><span></span>
     </button>
@@ -217,7 +182,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1 data-i18n-html="hero.title">Clases de Surf<br/>en <u>Lima</u></h1>
       <p class="sub"><strong data-i18n="hero.strong">¿Surfear por primera vez?</strong> <span data-i18n="hero.desc">Aprende con instructores capacitados. Desde cero hasta el nivel avanzado en la Costa Verde.</span></p>
       <div class="cta">
-        <button class="btn btn-p" onclick="openModal()"><span data-i18n="nav.reservar">Reservar Clase</span></button>
+        <button class="btn btn-p" data-action="open-modal"><span data-i18n="nav.reservar">Reservar Clase</span></button>
         <a href="https://wa.me/51915168620" target="_blank" class="btn btn-y"><i class="fab fa-whatsapp"></i> WhatsApp</a>
       </div>
       <div class="idiomas">
@@ -267,7 +232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </ul>
           <div class="clase-footer">
             <div class="clase-precio"><span class="precio">S/ 110</span><span class="por" data-i18n="clases.perPersona">/ persona</span></div>
-            <button class="btn-reservar-card" onclick="openModal('grupal')"><span data-i18n="clases.reservar">Reservar</span></button>
+            <button class="btn-reservar-card" data-action="open-modal" data-tipo="grupal"><span data-i18n="clases.reservar">Reservar</span></button>
           </div>
         </div>
       </div>
@@ -289,7 +254,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </ul>
           <div class="clase-footer">
             <div class="clase-precio"><span class="precio">S/ 150</span><span class="por" data-i18n="clases.perPersona">/ persona</span></div>
-            <button class="btn-reservar-card" onclick="openModal('individual')"><span data-i18n="clases.reservar">Reservar</span></button>
+            <button class="btn-reservar-card" data-action="open-modal" data-tipo="individual"><span data-i18n="clases.reservar">Reservar</span></button>
           </div>
         </div>
       </div>
@@ -312,7 +277,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </ul>
           <div class="clase-footer">
             <div class="clase-precio"><span class="precio">S/ 180</span><span class="por" data-i18n="clases.sesion">/ sesión</span></div>
-            <button class="btn-reservar-card" onclick="openModal('videoanalisis')"><span data-i18n="clases.reservar">Reservar</span></button>
+            <button class="btn-reservar-card" data-action="open-modal" data-tipo="videoanalisis"><span data-i18n="clases.reservar">Reservar</span></button>
           </div>
         </div>
       </div>
@@ -337,7 +302,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </ul>
           <div class="clase-footer">
             <div class="clase-precio"><span class="precio">S/ 720</span><span class="por" data-i18n="clases.pack">/ pack</span></div>
-            <button class="btn-reservar-card" onclick="openModal('paquete8')"><span data-i18n="clases.reservar">Reservar</span></button>
+            <button class="btn-reservar-card" data-action="open-modal" data-tipo="paquete8"><span data-i18n="clases.reservar">Reservar</span></button>
           </div>
         </div>
       </div>
@@ -361,7 +326,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </ul>
           <div class="clase-footer">
             <div class="clase-precio"><span class="precio">S/ 1020</span><span class="por" data-i18n="clases.pack">/ pack</span></div>
-            <button class="btn-reservar-card" onclick="openModal('paquete12')"><span data-i18n="clases.reservar">Reservar</span></button>
+            <button class="btn-reservar-card" data-action="open-modal" data-tipo="paquete12"><span data-i18n="clases.reservar">Reservar</span></button>
           </div>
         </div>
       </div>
@@ -643,7 +608,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="forecast-error" id="forecastError" style="display:none;">
     <i class="fas fa-exclamation-triangle"></i>
     <p data-i18n="forecast.error">No se pudieron cargar los datos. Intenta de nuevo más tarde.</p>
-    <button class="btn-retry" onclick="loadBeachData()"><i class="fas fa-redo"></i> <span data-i18n="forecast.retry">Reintentar</span></button>
+    <button class="btn-retry" data-action="retry-forecast"><i class="fas fa-redo"></i> <span data-i18n="forecast.retry">Reintentar</span></button>
   </div>
 
   <p class="forecast-disclaimer">
@@ -806,11 +771,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="footer-links">
       <strong data-i18n="footer.clases">Clases</strong>
-      <a href="#" onclick="openModal('individual')" data-i18n="footer.individual">Clase Individual</a>
-      <a href="#" onclick="openModal('grupal')" data-i18n="footer.grupal">Clase Grupal</a>
-      <a href="#" onclick="openModal('paquete')" data-i18n="footer.p4">Pack x4</a>
-      <a href="#" onclick="openModal('paquete8')" data-i18n="footer.p8">Pack x8</a>
-      <a href="#" onclick="openModal('paquete12')" data-i18n="footer.p12">Pack x12</a>
+      <a href="#" data-action="open-modal" data-tipo="individual" data-i18n="footer.individual">Clase Individual</a>
+      <a href="#" data-action="open-modal" data-tipo="grupal" data-i18n="footer.grupal">Clase Grupal</a>
+      <a href="#" data-action="open-modal" data-tipo="paquete" data-i18n="footer.p4">Pack x4</a>
+      <a href="#" data-action="open-modal" data-tipo="paquete8" data-i18n="footer.p8">Pack x8</a>
+      <a href="#" data-action="open-modal" data-tipo="paquete12" data-i18n="footer.p12">Pack x12</a>
     </div>
     <div class="footer-contact">
       <strong data-i18n="footer.contacto">Contacto</strong>
@@ -829,7 +794,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- MODAL RESERVAS (4 pasos) -->
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal()" aria-label="Cerrar" data-i18n-aria="modal.close">&times;</button>
+    <button class="modal-close" data-action="close-modal" aria-label="Cerrar" data-i18n-aria="modal.close">&times;</button>
     <div class="modal-header">
       <h2 id="modalTitle" data-i18n="modal.title">Reservar Clase</h2>
       <div class="stepper">
@@ -852,7 +817,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label class="clase-opt"><input type="radio" name="tipoClase" value="individual"/><div class="opt-card"><span class="opt-icon">🏄</span><strong data-i18n="modal.optPrivada">Privada</strong><small>S/ 150</small></div></label>
           <label class="clase-opt"><input type="radio" name="tipoClase" value="videoanalisis"/><div class="opt-card"><span class="opt-icon">🎥</span><strong data-i18n="modal.optVideo">Video Análisis</strong><small>S/ 180</small></div></label>
         </div>
-        <button class="btn-next" onclick="nextStep(2)"><span data-i18n="modal.next">Siguiente</span> <i class="fas fa-arrow-right"></i></button>
+        <button class="btn-next" data-action="next-step" data-step="2"><span data-i18n="modal.next">Siguiente</span> <i class="fas fa-arrow-right"></i></button>
       </div>
 
       <!-- PASO 2: FECHA Y HORARIO -->
@@ -867,8 +832,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="horarios-grid" id="horarios-grid"></div>
         </div>
         <div class="modal-nav">
-          <button class="btn-back" onclick="nextStep(1)"><i class="fas fa-arrow-left"></i> <span data-i18n="modal.back">Atrás</span></button>
-          <button class="btn-next" onclick="nextStep(3)"><span data-i18n="modal.next">Siguiente</span> <i class="fas fa-arrow-right"></i></button>
+          <button class="btn-back" data-action="next-step" data-step="1"><i class="fas fa-arrow-left"></i> <span data-i18n="modal.back">Atrás</span></button>
+          <button class="btn-next" data-action="next-step" data-step="3"><span data-i18n="modal.next">Siguiente</span> <i class="fas fa-arrow-right"></i></button>
         </div>
       </div>
 
@@ -916,8 +881,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p><i class="fas fa-info-circle"></i> <span data-i18n="modal.pagoInfo">Coordinas el pago por WhatsApp después de confirmar tu reserva.</span></p>
         </div>
         <div class="modal-nav">
-          <button class="btn-back" onclick="nextStep(2)"><i class="fas fa-arrow-left"></i> <span data-i18n="modal.back">Atrás</span></button>
-          <button class="btn-next" onclick="nextStep(4)"><span data-i18n="modal.resumen">Ver resumen</span> <i class="fas fa-arrow-right"></i></button>
+          <button class="btn-back" data-action="next-step" data-step="2"><i class="fas fa-arrow-left"></i> <span data-i18n="modal.back">Atrás</span></button>
+          <button class="btn-next" data-action="next-step" data-step="4"><span data-i18n="modal.resumen">Ver resumen</span> <i class="fas fa-arrow-right"></i></button>
         </div>
       </div>
 
@@ -927,12 +892,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="resumen-box" id="resumenBox"></div>
         <p class="resumen-nota" id="resumenNota" data-i18n="modal.resumenNota">Confirma tu reserva por WhatsApp y coordina el pago.</p>
         <div class="modal-nav">
-          <button class="btn-back" onclick="nextStep(3)"><i class="fas fa-arrow-left"></i> <span data-i18n="modal.back">Atrás</span></button>
+          <button class="btn-back" data-action="next-step" data-step="3"><i class="fas fa-arrow-left"></i> <span data-i18n="modal.back">Atrás</span></button>
           <div class="modal-nav-actions">
-            <button class="btn-calendar" id="btnCalendar" onclick="addToCalendar()">
+            <button class="btn-calendar" id="btnCalendar" data-action="add-calendar">
               <i class="fas fa-calendar-plus"></i> <span data-i18n="modal.calendar">Agregar a mi calendario</span>
             </button>
-            <button class="btn-whatsapp" id="btnWhatsapp" onclick="confirmarReserva()">
+            <button class="btn-whatsapp" id="btnWhatsapp" data-action="confirm-reserva">
               <i class="fab fa-whatsapp"></i> <span data-i18n="modal.whatsapp">Confirmar por WhatsApp</span>
             </button>
           </div>
@@ -942,6 +907,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </div>
+
+<!-- Botón flotante de WhatsApp (estilos: .whatsapp-float en styles.css) -->
+<a class="whatsapp-float" href="https://wa.me/message/Z3HDXG2KB5VZL1" target="_blank" rel="noopener"
+   role="button" aria-label="Contactar por WhatsApp" data-i18n-aria="wa.float"><i class="fab fa-whatsapp"></i></a>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script type="module" src="app.js"></script>

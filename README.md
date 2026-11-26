@@ -1,38 +1,53 @@
-# Pacific Surf School - Website
+# Pacific Surf School — Sitio Web
 
-Página web oficial de Pacific Surf School en Playa Barranquito, Lima, Perú.
+Sitio oficial de Pacific Surf School en Playa Barranquito, Lima, Perú.
+Landing multilingüe (ES / EN / DE) + panel de administración (`/mvba`)
+para gestionar la agenda, alumnos y paquetes. Construido con Vite (frontend)
+y Express (backend), desplegado en Railway.
 
-## 🚀 Ver la página
-
-Abre `index.html` en tu navegador o usa un servidor local:
+## 🚀 Scripts
 
 ```bash
-python -m http.server 3000
+npm install            # instala dependencias
+npm run dev            # Vite dev server en http://localhost:3000
+npm run build          # build de producción (salida en dist/)
+npm run preview        # vista previa del build
+npm start              # arranca el servidor Express (sirve dist/)
 ```
 
-Luego abre: http://localhost:3000
+> Para correr el servidor en local, crea un archivo `.env` en la raíz con:
+>
+> ```env
+> PORT=3000
+> ADMIN_PASSWORD=tu-clave-segura
+> ```
+>
+> Si `ADMIN_PASSWORD` no está definida, el login del panel admin responde 503
+> (nunca se acepta una clave por defecto).
 
 ## 📁 Estructura
 
 ```
 /
-├── index.html          # Página principal
-├── styles.css          # Estilos
-├── app.js             # JavaScript (modal, formulario, animaciones)
-└── img/               # Imágenes
-    ├── logo.jpeg      # Logo oficial
-    ├── hero.jpeg      # Banner principal
-    └── galeria1-7.jpeg # Fotos galería
+├── index.html          # Landing principal (entrada de Vite)
+├── mvba.html / mvba.js / mvba.css   # Panel admin (/mvba)
+├── app.js              # Lógica de la landing (modal, animaciones, i18n)
+├── styles.css          # Estilos (Estilo D "Pop Escolar")
+├── i18n.js             # Diccionario ES/EN/DE
+├── server.js           # API Express + DB JSON simple
+├── vite.config.js      # Build (entradas: main + mvba)
+├── railway.json        # Config de despliegue (Railway)
+├── public/             # Assets estáticos (favicon, páginas legales, robots, sitemap)
+├── img/                # Imágenes del sitio
+└── data/               # DB local (db.json) — gitignored, contiene datos sensibles
 ```
 
-## ✅ Optimizaciones aplicadas
+## 🌐 Rutas del servidor
 
-- ✅ Imágenes en formato JPEG optimizado
-- ✅ CSS minificado
-- ✅ Fuentes Google solo con pesos necesarios
-- ✅ Lazy loading en imágenes de galería
-- ✅ Sin dependencias externas pesadas
-- ✅ Responsive mobile-first
+- `/`        → landing
+- `/mvba`    → panel de administración (clave compartida)
+- `/api/reservas` → reserva pública desde el modal de la web
+- `/api/admin/*`  → endpoints del panel (requieren token Bearer)
 
 ## 📱 Contacto
 
@@ -41,10 +56,10 @@ Luego abre: http://localhost:3000
 - Facebook: Pacific Surf School
 - Ubicación: Playa Barranquito, Lima
 
-## 🔧 Siguientes pasos recomendados
+## 📝 Notas
 
-1. **Optimizar imágenes**: Comprime las fotos JPEG (usa TinyPNG o similar)
-2. **Hosting**: Sube a Netlify, Vercel o GitHub Pages (gratis)
-3. **Dominio**: pacificsurfschool.com.pe
-4. **Analytics**: Agrega Google Analytics para medir visitas
-5. **WhatsApp Business**: Configura mensajes automáticos de bienvenida
+- Las imágenes de partners (Camden) se cargan desde CDN externo; el CTA
+  de la sección Camden fue retirado.
+- La seguridad del panel admin depende de `ADMIN_PASSWORD` en el entorno;
+  no se acepta clave por defecto.
+- `data/` y `.env` están en `.gitignore` (contienen datos sensibles).
