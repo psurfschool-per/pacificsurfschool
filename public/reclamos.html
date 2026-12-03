@@ -6,139 +6,321 @@
   <title>Libro de Reclamaciones – Pacific Surf School</title>
   <meta name="description" content="Libro de reclamaciones virtual de Pacific Surf School. Registra tu queja o reclamo según las normas de INDECOPI." />
   <link rel="canonical" href="https://pacificsurfschool.com.pe/reclamos.html" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="/styles.css" />
-  <style>
-    .reclamo-form { max-width: 600px; }
-    .reclamo-form label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.9rem; color: var(--dark); }
-    .reclamo-form input, .reclamo-form select, .reclamo-form textarea {
-      width: 100%; padding: 10px 14px; border: 2px solid var(--border); border-radius: var(--radius-md);
-      font-family: inherit; font-size: 0.9rem; margin-bottom: 16px; background: var(--white);
-      transition: border-color 0.2s;
-    }
-    .reclamo-form input:focus, .reclamo-form select:focus, .reclamo-form textarea:focus {
-      outline: none; border-color: var(--pink);
-    }
-    .reclamo-form textarea { resize: vertical; min-height: 120px; }
-    .reclamo-form button {
-      background: var(--pink); color: var(--white); border: none; padding: 14px 32px;
-      border-radius: var(--radius-md); font-weight: 700; font-size: 1rem; cursor: pointer;
-      width: 100%; transition: background 0.2s;
-    }
-    .reclamo-form button:hover { background: var(--pink-d); }
-    .reclamo-info { background: var(--ocean-25); border-left: 4px solid var(--ocean); padding: 16px 20px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: 24px; font-size: 0.85rem; line-height: 1.6; }
-    .reclamo-exito { display: none; background: #d1fae5; border: 2px solid #10b981; border-radius: var(--radius-md); padding: 24px; text-align: center; }
-    .reclamo-exito h3 { color: #065f46; margin-bottom: 8px; }
-    .reclamo-exito p { color: #047857; font-size: 0.9rem; }
-  </style>
+  <link rel="stylesheet" href="/legal.css" />
 </head>
-<body style="background:#f8fafc;">
+<body class="legal-page" style="background:var(--light);">
 
-<nav class="navbar scrolled" style="position:relative;">
+<nav class="navbar scrolled legal-nav" style="position:relative;">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo" style="color:var(--dark);">
+      <img src="/img/logo.webp" alt="Pacific Surf School Logo" class="nav-logo-img" width="256" height="276" decoding="async" onerror="this.style.display='none'" />
       <span class="logo-text">Pacific Surf School</span>
     </a>
+    <ul class="nav-links">
+      <li><a href="index.html#inicio">Inicio</a></li>
+      <li><a href="index.html#clases">Clases</a></li>
+      <li><a href="index.html#nosotros">Nosotros</a></li>
+      <li><a href="index.html#galeria">Galería</a></li>
+      <li><a href="index.html#ubicacion">Ubicación</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <a href="index.html#clases" class="btn-reservar-nav">Reservar Clase</a>
   </div>
 </nav>
 
-<main style="max-width:800px; margin:0 auto; padding:60px 24px 100px;">
-  <h1 style="font-size:2rem; font-weight:800; margin-bottom:8px; color:var(--dark);">Libro de Reclamaciones</h1>
-  <p style="color:var(--gray); margin-bottom:24px;">Conforme a la Ley N° 29571 — Ley General de Protección de Derechos de los Consumidores y la Resolución Directoral N° 012-2013/INDECOPI</p>
+<main class="legal-main">
+  <header class="legal-hero">
+    <span class="sticker legal-s1">📋 Libro oficial</span>
+    <span class="sticker legal-s2">✅ Ley 29571</span>
+    <span class="tag">INDECOPI</span>
+    <h1>Libro de Reclamaciones</h1>
+    <p class="legal-updated">Conforme a la Ley N° 29571 y la Resolución Directoral N° 012-2013/INDECOPI</p>
+  </header>
 
-  <div class="reclamo-info">
-    <strong>Datos del proveedor:</strong><br/>
-    Razón Social: Pacific Surf School<br/>
-    RUC: 20613070142<br/>
-    Dirección: Playa Barranquito, Costa Verde, Barranco, Lima, Perú<br/>
-    Teléfono: +51 915 168 620<br/>
-    Correo: info@pacificsurfschool.com.pe
-  </div>
+  <article class="legal-card">
+    <div class="legal-note">
+      <strong>Datos del proveedor</strong>
+      Razón Social: Pacific Surf School · RUC: 20613070142<br/>
+      Dirección: Playa Barranquito, Costa Verde, Barranco, Lima, Perú<br/>
+      Teléfono: +51 915 168 620 · Correo: info@pacificsurfschool.com.pe
+    </div>
 
-  <div class="reclamo-info" style="border-left-color: var(--pink); background: #fdf2f8;">
-    <strong>¿Qué es el Libro de Reclamaciones?</strong><br/>
-    Es un instrumento obligatorio que permite a los consumidores registrar quejas o reclamos sobre los productos y servicios ofrecidos por un proveedor. Tus datos serán tratados con confidencialidad conforme a la legislación vigente.
-  </div>
+    <div class="legal-note pink">
+      <strong>¿Qué es el Libro de Reclamaciones?</strong>
+      Es un instrumento obligatorio que permite a los consumidores registrar quejas o reclamos sobre los productos y servicios ofrecidos por un proveedor. Tus datos serán tratados con confidencialidad conforme a la legislación vigente.
+    </div>
 
-  <div id="reclamoFormWrap" class="reclamo-form">
-    <form id="reclamoForm" onsubmit="return enviarReclamo(event)">
-      <h2 style="font-size:1.1rem; font-weight:700; margin-top:24px; margin-bottom:16px; color:var(--dark);">Datos del consumidor</h2>
+    <div id="reclamoError" class="legal-note danger" style="display:none;">
+      <strong>No pudimos enviar tu reclamo</strong>
+      Por favor, vuelve a intentarlo. Si el problema persiste, regístralo directamente por correo a
+      <a href="mailto:info@pacificsurfschool.com.pe">info@pacificsurfschool.com.pe</a>
+      o por WhatsApp al +51 915 168 620 indicando tu nombre, DNI, fecha de ocurrencia, monto y descripción.
+    </div>
 
-      <label for="r-nombre">Nombre completo *</label>
-      <input type="text" id="r-nombre" required placeholder="Ej: Juan Pérez López" />
+    <div id="reclamoFormWrap">
+      <form id="reclamoForm" class="legal-form" onsubmit="return enviarReclamo(event)">
+        <h2 class="plain">Datos del consumidor</h2>
 
-      <label for="r-dni">DNI / Documento de identidad *</label>
-      <input type="text" id="r-dni" required placeholder="Ej: 41234567" maxlength="15" />
+        <label for="r-nombre">Nombre completo *</label>
+        <input type="text" id="r-nombre" required placeholder="Ej: Juan Pérez López" autocomplete="name" />
 
-      <label for="r-email">Correo electrónico *</label>
-      <input type="email" id="r-email" required placeholder="Ej: juan@email.com" />
+        <label for="r-dni">DNI / Documento de identidad *</label>
+        <input type="text" id="r-dni" required placeholder="Ej: 41234567" maxlength="15" inputmode="numeric" />
 
-      <label for="r-telefono">Teléfono / WhatsApp *</label>
-      <input type="tel" id="r-telefono" required placeholder="Ej: +51 912 345 678" />
+        <label for="r-email">Correo electrónico *</label>
+        <input type="email" id="r-email" required placeholder="Ej: juan@email.com" autocomplete="email" />
 
-      <label for="r-direccion">Dirección</label>
-      <input type="text" id="r-direccion" placeholder="Ej: Av. Larco 123, Miraflores" />
+        <label for="r-telefono">Teléfono / WhatsApp *</label>
+        <input type="tel" id="r-telefono" required placeholder="Ej: +51 912 345 678" autocomplete="tel" />
 
-      <h2 style="font-size:1.1rem; font-weight:700; margin-top:24px; margin-bottom:16px; color:var(--dark);">Datos del reclamo</h2>
+        <label for="r-direccion">Dirección</label>
+        <input type="text" id="r-direccion" placeholder="Ej: Av. Larco 123, Miraflores" autocomplete="street-address" />
 
-      <label for="r-tipo">Tipo de documento *</label>
-      <select id="r-tipo" required>
-        <option value="">Seleccionar...</option>
-        <option value="queja">Queja</option>
-        <option value="reclamo">Reclamo</option>
-      </select>
+        <h2 class="plain">Datos del reclamo</h2>
 
-      <label for="r-fecha">Fecha de ocurrencia *</label>
-      <input type="date" id="r-fecha" required />
+        <label for="r-tipo">Tipo de queja / reclamo *</label>
+        <select id="r-tipo" required>
+          <option value="">Seleccionar...</option>
+          <option value="Queja">Queja</option>
+          <option value="Reclamo">Reclamo</option>
+        </select>
 
-      <label for="r-servicio">Servicio relacionado *</label>
-      <select id="r-servicio" required>
-        <option value="">Seleccionar...</option>
-        <option value="Clase Individual">Clase Individual</option>
-        <option value="Clase Grupal">Clase Grupal</option>
-        <option value="Pack x4 Clases">Pack x4 Clases</option>
-        <option value="Pack x8 Clases">Pack x8 Clases</option>
-        <option value="Pack x12 Clases">Pack x12 Clases</option>
-        <option value="Otro">Otro</option>
-      </select>
+        <label for="r-fecha">Fecha de ocurrencia *</label>
+        <input type="date" id="r-fecha" required />
 
-      <label for="r-monto">Monto reclamado (S/) *</label>
-      <input type="number" id="r-monto" required min="0" step="0.01" placeholder="Ej: 150.00" />
+        <label for="r-servicio">Servicio relacionado *</label>
+        <select id="r-servicio" required>
+          <option value="">Seleccionar...</option>
+          <option value="Clase Grupal">Clase Grupal</option>
+          <option value="Clase Privada">Clase Privada</option>
+          <option value="Plan Surf + Video Análisis">Plan Surf + Video Análisis</option>
+          <option value="Pack x4 Clases">Pack x4 Clases</option>
+          <option value="Pack x8 Clases">Pack x8 Clases</option>
+          <option value="Pack x12 Clases">Pack x12 Clases</option>
+          <option value="Otro">Otro</option>
+        </select>
 
-      <label for="r-descripcion">Descripción del reclamo *</label>
-      <textarea id="r-descripcion" required placeholder="Describe detalladamente tu queja o reclamo. Incluye fechas, montos, nombres de personas involucradas y cualquier otra información relevante."></textarea>
+        <label for="r-monto">Monto reclamado (S/) *</label>
+        <input type="number" id="r-monto" required min="0" step="0.01" placeholder="Ej: 150.00" inputmode="decimal" />
 
-      <label for="r-peticion">Petición concreta del consumidor *</label>
-      <textarea id="r-peticion" required placeholder="¿Qué solución esperas? (Ej: reembolso, reprogramación, disculpa, etc.)" style="min-height:80px;"></textarea>
+        <label for="r-descripcion">Descripción del reclamo *</label>
+        <textarea id="r-descripcion" required placeholder="Describe detalladamente tu queja o reclamo. Incluye fechas, montos, nombres de personas involucradas y cualquier otra información relevante."></textarea>
 
-      <button type="submit">Registrar Reclamo</button>
-    </form>
-  </div>
+        <label for="r-peticion">Petición concreta del consumidor *</label>
+        <textarea id="r-peticion" required placeholder="¿Qué solución esperas? (Ej: reembolso, reprogramación, disculpa, etc.)" style="min-height:90px;"></textarea>
 
-  <div id="reclamoExito" class="reclamo-exito">
-    <h3 style="font-size:1.3rem;">Reclamo registrado exitosamente</h3>
-    <p>Tu reclamo ha sido registrado con el número: <strong id="reclamoId"></strong></p>
-    <p style="margin-top:8px;">Serás contactado a través del correo electrónico o teléfono proporcionado en un plazo no mayor a 15 días hábiles.</p>
-    <p style="margin-top:16px; font-size:0.85rem;">Si no recibes respuesta, puedes escalar tu reclamo ante INDECOPI:<br/>
-    <a href="https://www.gob.pe/indecoopi" target="_blank" rel="noopener" style="color:var(--pink); text-decoration:underline;">www.gob.pe/indecoopi</a></p>
-    <p style="margin-top:16px;"><a href="index.html" style="color:var(--pink); text-decoration:underline;">Volver al inicio</a></p>
-  </div>
+        <label class="consent" for="r-consent">
+          <input type="checkbox" id="r-consent" required />
+          <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> y autorizo el tratamiento de mis datos personales para la atención de esta queja o reclamo. *</span>
+        </label>
+
+        <button type="submit" class="btn-pop" id="r-btn">Registrar Reclamo</button>
+        <p class="form-hint">Al enviar, tu reclamo será remitido a nuestro correo oficial y recibirás un número de registro.</p>
+      </form>
+    </div>
+
+    <div id="reclamoExito" class="legal-success">
+      <h3>Reclamo registrado exitosamente</h3>
+      <p>Tu reclamo ha sido registrado con el número:</p>
+      <span class="legal-id" id="reclamoId"></span>
+      <p>Hemos recibido tu reclamo y te contactaremos a través del correo o el teléfono indicado en un plazo no mayor a 15 días hábiles. Te recomendamos conservar el número de registro.</p>
+      <p style="margin-top:14px; font-size:0.85rem;">Si no recibes respuesta, puedes escalar tu reclamo ante INDECOPI:<br/>
+      <a href="https://www.gob.pe/indecoopi" target="_blank" rel="noopener">www.gob.pe/indecoopi</a></p>
+      <p style="margin-top:16px;"><a href="index.html">Volver al inicio</a></p>
+    </div>
+
+    <div class="legal-docs" style="margin-top:28px;">
+      <a href="terminos.html">Términos y Condiciones</a>
+      <a href="cambios.html">Política de Cambio y Devolución</a>
+      <a href="privacidad.html">Política de Privacidad</a>
+    </div>
+  </article>
 </main>
 
-<footer style="background:var(--dark); color:rgba(255,255,255,0.6); text-align:center; padding:24px; font-size:0.8rem;">
-  <p>&copy; 2026 Pacific Surf School. Todos los derechos reservados. RUC: 20613070142</p>
+<footer class="footer legal-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-placeholder" style="overflow:hidden">
+        <img src="/img/logo.webp" alt="PSS" width="256" height="276" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" />
+      </div>
+      <span>Pacific Surf School</span>
+      <p>Playa Barranquito, Lima, Perú</p>
+    </div>
+    <div class="footer-links">
+      <strong>Navegación</strong>
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#clases">Clases</a>
+      <a href="index.html#nosotros">Nosotros</a>
+      <a href="index.html#galeria">Galería</a>
+      <a href="index.html#ubicacion">Ubicación</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+    <div class="footer-links">
+      <strong>Clases</strong>
+      <a href="index.html#clases">Clase Individual</a>
+      <a href="index.html#clases">Clase Grupal</a>
+      <a href="index.html#clases">Pack x4</a>
+      <a href="index.html#clases">Pack x8</a>
+      <a href="index.html#clases">Pack x12</a>
+    </div>
+    <div class="footer-contact">
+      <strong>Contacto</strong>
+      <a href="https://wa.me/message/Z3HDXG2KB5VZL1" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> +51 915 168 620</a>
+      <a href="mailto:info@pacificsurfschool.com.pe"><i class="fas fa-envelope"></i> info@pacificsurfschool.com.pe</a>
+      <a href="https://www.instagram.com/pacific_surfschool/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> @pacific_surfschool</a>
+      <a href="https://www.facebook.com/Pacificsurfs/" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Pacific Surf School</a>
+    </div>
+  </div>
+  <div class="legal-footer-links">
+    <a href="terminos.html">Términos y condiciones</a>
+    <a href="privacidad.html">Política de privacidad</a>
+    <a href="cambios.html">Políticas de cambio/devolución</a>
+    <a href="reclamos.html">Libro de reclamaciones</a>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Pacific Surf School · RUC: 20613070142 · Todos los derechos reservados</p>
+  </div>
 </footer>
 
+<a class="whatsapp-float" href="https://wa.me/message/Z3HDXG2KB5VZL1" target="_blank" rel="noopener" role="button" aria-label="Contactar por WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
+/* ===== ENVÍO DEL LIBRO DE RECLAMACIONES (EmailJS) =====
+   Usa el mismo servicio que el formulario de reservas (app.js).
+   Si creas un template dedicado para reclamos en el panel de EmailJS,
+   pon aquí su ID y se usará automáticamente (variables sugeridas:
+   nombre, email, telefono, dni, tipo, servicio, fecha, monto,
+   descripcion, peticion, reclamoId, fechaEnvio). Si queda en null,
+   se reutiliza el template de reservas. */
+const PSS_EMAILJS = {
+  service: 'service_pss05',
+  templateReservas: 'template_yx981r7',
+  templateReclamos: null
+};
+
+function initEmailJS() {
+  if (typeof emailjs === 'undefined' || !emailjs.init) return;
+  if (emailjs._pssInit) return;
+  try { emailjs.init({ publicKey: 'l7cB9DCkKYmalVubB' }); emailjs._pssInit = true; } catch (e) {}
+}
+
+function generarIdReclamo() {
+  return 'PSS-RC-' + Date.now().toString(36).toUpperCase();
+}
+
 function enviarReclamo(e) {
   e.preventDefault();
-  const id = 'PSS-RC-' + Date.now().toString(36).toUpperCase();
-  document.getElementById('reclamoId').textContent = id;
-  document.getElementById('reclamoFormWrap').style.display = 'none';
-  document.getElementById('reclamoExito').style.display = 'block';
-  window.scrollTo(0, 0);
+
+  const f = {
+    nombre:  document.getElementById('r-nombre').value.trim(),
+    dni:     document.getElementById('r-dni').value.trim(),
+    email:   document.getElementById('r-email').value.trim(),
+    telefono:document.getElementById('r-telefono').value.trim(),
+    direccion:document.getElementById('r-direccion').value.trim(),
+    tipo:    document.getElementById('r-tipo').value,
+    fecha:   document.getElementById('r-fecha').value,
+    servicio:document.getElementById('r-servicio').value,
+    monto:   document.getElementById('r-monto').value,
+    descripcion: document.getElementById('r-descripcion').value.trim(),
+    peticion:    document.getElementById('r-peticion').value.trim()
+  };
+
+  /* Validaciones adicionales */
+  if (!f.nombre || !f.dni || !f.email || !f.telefono || !f.tipo || !f.fecha || !f.servicio || f.monto === '' || !f.descripcion || !f.peticion) {
+    return false;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) {
+    alert('Ingresa un correo electrónico válido.');
+    return false;
+  }
+  const hoy = new Date().toISOString().slice(0, 10);
+  if (f.fecha > hoy) {
+    alert('La fecha de ocurrencia no puede ser futura.');
+    return false;
+  }
+
+  const id = generarIdReclamo();
+  const btn = document.getElementById('r-btn');
+  const errBox = document.getElementById('reclamoError');
+  errBox.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  initEmailJS();
+
+  /* Resumen completo del reclamo. Si se usa el template de reservas (fallback),
+     este texto es lo que permitirá ver el detalle del reclamo en el correo. */
+  const resumen = 'Libro de Reclamaciones (' + f.tipo + ')\n'
+    + 'Servicio: ' + f.servicio + '\n'
+    + 'DNI: ' + f.dni + ' | Tel: ' + f.telefono + (f.direccion ? ' | Dirección: ' + f.direccion : '') + '\n'
+    + 'Fecha de ocurrencia: ' + f.fecha + '\n'
+    + 'Monto reclamado: S/ ' + f.monto + '\n'
+    + 'Descripción: ' + f.descripcion + '\n'
+    + 'Petición: ' + f.peticion + '\n'
+    + 'N.º de registro: ' + id;
+
+  const params = {
+    nombre: f.nombre,
+    email: f.email,
+    telefono: f.telefono,
+    dni: f.dni,
+    direccion: f.direccion,
+    tipo: f.tipo,
+    servicio: f.servicio,
+    fecha: f.fecha,
+    monto: f.monto,
+    descripcion: f.descripcion,
+    peticion: f.peticion,
+    reclamoId: id,
+    fechaEnvio: new Date().toLocaleString('es-PE'),
+    reply_to: f.email,
+    /* Campos que ya usa el template de reservas */
+    clase: resumen,
+    horario: f.telefono,
+    precio: f.monto,
+    reserva: id
+  };
+
+  const fallback = () => {
+    btn.disabled = false;
+    btn.textContent = 'Registrar Reclamo';
+    errBox.style.display = 'block';
+    window.scrollTo(0, 0);
+  };
+
+  if (typeof emailjs === 'undefined' || !emailjs.send) {
+    /* Sin EmailJS: no fingimos éxito. El usuario ve la vía de contacto directo. */
+    fallback();
+    return false;
+  }
+
+  const templateId = PSS_EMAILJS.templateReclamos || PSS_EMAILJS.templateReservas;
+
+  emailjs.send(PSS_EMAILJS.service, templateId, params)
+    .then(function () {
+      document.getElementById('reclamoId').textContent = id;
+      document.getElementById('reclamoFormWrap').style.display = 'none';
+      document.getElementById('reclamoExito').style.display = 'block';
+      window.scrollTo(0, 0);
+    })
+    .catch(function (err) {
+      console.error('Error enviando reclamo:', err);
+      fallback();
+    });
+
   return false;
 }
+
+/* Fecha máxima = hoy */
+document.addEventListener('DOMContentLoaded', function () {
+  const fecha = document.getElementById('r-fecha');
+  if (fecha) fecha.max = new Date().toISOString().slice(0, 10);
+});
 </script>
 
 </body>

@@ -13,11 +13,22 @@ Pacific Surf School ofrece clases de surf en Playa Barranquito, Lima. Instructor
 ## Servicios y precios
 | Clase | Precio | Descripción |
 |-------|--------|-------------|
-| Clase Individual | S/ 150 | 1.5 horas, atención personalizada |
-| Clase Grupal | S/ 110 | 2 horas, máx. 5 personas |
-| Pack x4 | S/ 400 | 4 clases grupales, válido 1 mes |
-| Pack x8 | S/ 720 | 8 clases grupales, válido 1 mes |
-| Pack x12 | S/ 1020 | 12 clases grupales, válido 1 mes |
+| Clase Privada (Individual) | S/ 150 | 1.5 horas, atención personalizada |
+| Clase Grupal | S/ 110 | 1.5 horas, grupos de 2 a 5 personas (mín. 2) |
+| Plan Surf + Video Análisis | S/ 180 | 1 clase + análisis de video frame a frame |
+| Pack x4 | S/ 400 | 4 clases grupales, válido 60 días |
+| Pack x8 | S/ 720 | 8 clases grupales, válido 90 días |
+| Pack x12 | S/ 1020 | 12 clases grupales, válido 120 días |
+
+Todos los precios en soles (PEN) e incluyen equipo (tabla y traje de neopreno) e instructor certificado.
+
+## Políticas
+- Términos y condiciones: https://pacificsurfschool.com.pe/terminos.html
+- Política de privacidad: https://pacificsurfschool.com.pe/privacidad.html
+- Política de cambio y devolución: https://pacificsurfschool.com.pe/cambios.html
+- Libro de reclamaciones: https://pacificsurfschool.com.pe/reclamos.html
+- Cancelación: más de 48 h → 100% de reembolso; entre 24 y 48 h → 50%; menos de 24 h o no-show → sin reembolso.
+- Reprogramación gratuita con al menos 24 h de anticipación (máx. 2 por reserva).
 
 ## Incluido en todas las clases
 - Tabla de surf de foam
